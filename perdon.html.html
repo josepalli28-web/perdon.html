@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Perdóname</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.card {
+    background: rgba(0,0,0,0.5);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    z-index: 2;
+    box-shadow: 0 0 25px rgba(255,255,255,0.2);
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 15px;
+    color: #ffb6c1;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Imágenes dentro de la tarjeta */
+.imagen-vertical {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 0 20px rgba(255,182,193,0.4);
+}
+
+.imagen-horizontal {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    margin: 25px auto;
+    display: block;
+    box-shadow: 0 0 20px rgba(255,182,193,0.4);
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ff5f9e;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,95,158,0.7);
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff3f8b;
+}
+
+.mensaje {
+    margin-top: 20px;
+    font-size: 1.4em;
+    color: #ffd1dc;
+    display: none;
+}
+
+/* Imagen cayendo como lluvia */
+.imagen-lluvia {
+    position: absolute;
+    top: -80px;
+    width: 40px;
+    border-radius: 12px;
+    animation: caer linear infinite;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+@keyframes caer {
+    from {
+        transform: translateY(-80px) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Perdóname</h1>
+
+    <img src="imagen1.jpg" class="imagen-vertical">
+    <img src="imagen2.jpg" class="imagen-horizontal">
+
+    <p>
+        Perdóname…<br>
+        Sé que una disculpa no borra lo sucedido, pero quiero que sepas que me arrepiento de verdad.<br><br>
+        <strong>KAREN MELIZA QUISPE MACHACA</strong>
+    </p>
+
+    <button onclick="mostrarMensaje()">💖 Perdóname 💖</button>
+
+    <div class="mensaje" id="mensaje">
+        Gracias por perdonarme :)
+    </div>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="romantica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const musica = document.getElementById("musica");
+
+/* Música al primer clic */
+document.addEventListener("click", () => {
+    if (musica.paused) {
+        musica.volume = 0.6;
+        musica.play();
+    }
+}, { once: true });
+
+function crearTulipan() {
+    const img = document.createElement("img");
+    img.src = "imagen1.jpg"; // imagen que cae
+    img.className = "imagen-lluvia";
+
+    img.style.left = Math.random() * 100 + "vw";
+    img.style.animationDuration = (Math.random() * 4 + 5) + "s";
+    img.style.width = (Math.random() * 20 + 30) + "px";
+
+    document.body.appendChild(img);
+
+    setTimeout(() => img.remove(), 10000);
+}
+
+setInterval(crearTulipan, 350);
+
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+
+    if (musica.paused) {
+        musica.volume = 0.6;
+        musica.play();
+    }
+}
+</script>
+
+</body>
+</html>
